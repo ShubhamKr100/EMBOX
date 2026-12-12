@@ -1,0 +1,35 @@
+{
+  "name": "reachinbox",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc && vite build apps/web",
+    "api": "node --env-file=.env apps/api/src/index.ts",
+    "worker": "node --env-file=.env apps/worker/src/index.ts",
+    "web": "vite apps/web",
+    "migrate": "node --env-file=.env scripts/migrate.ts",
+    "smoke": "node --env-file=.env scripts/smoke.mjs",
+    "test": "node --env-file-if-exists=.env --test scripts/limits.test.mjs",
+    "test:phase2": "node --env-file=.env scripts/phase2-live.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/connect-pg-simple": "^7.0.3",
+    "@types/express": "^5",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^22",
+    "@types/nodemailer": "^7",
+    "@types/pg": "^8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.0"
+  }
+}

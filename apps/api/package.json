@@ -1,0 +1,15 @@
+{
+  "name": "@reach/api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@bull-board/api": "^9.14.0",
+    "@bull-board/express": "^9.14.0",
+    "bullmq": "^5.81.6",
+    "connect-pg-simple": "^10.0.0",
+    "express": "^5.1.0",
+    "express-session": "^1.19.0",
+    "google-auth-library": "^11.4.0",
+    "zod": "^4.6.7"
+  }
+}
