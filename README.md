@@ -290,6 +290,25 @@ After the API and worker are running:
    deliver it once.
 8. Confirm the row in **Sent** and open its Ethereal preview. The API stores the Message-ID on the row.
 
+## Demo and trade-offs
+
+[Watch the EMBOX demo video](https://drive.google.com/file/d/1FtwApi4EaSl-2H3Oo9HQ4tZzCD0S1TnA/view?usp=drive_link)
+
+### Reviewer walkthrough
+
+Run the local setup, sign in with Google, upload a small CSV or TXT lead list, and schedule a test message for about
+two minutes ahead. Confirm that it first appears in **Scheduled**, inspect the delayed `reach-emails` job at
+`/admin/queues/` if your account is in `ADMIN_EMAILS`, restart the worker, and then confirm the message appears in
+**Sent** with its Ethereal preview. Search for the recipient or subject in the activity list and, if Slack is configured,
+connect a channel and verify a rate-limit alert. These are the behaviors documented and implemented in this checkout;
+no live hosted app URL is included because none has been verified here.
+
+The main trade-off is avoiding duplicate mail when SMTP acceptance is uncertain: an ambiguous transport result becomes
+`Review` and needs manual inspection instead of an automatic retry. Hourly limits use fixed UTC hours, not rolling
+60-minute windows, and concurrent workers do not promise strict FIFO order. PostgreSQL is authoritative for schedules;
+BullMQ provides execution timing, while Elasticsearch improves search but is optional because the API has a PostgreSQL
+fallback.
+
 ## Assignment coverage and trade-offs
 
 The following status is based on the code and tests present in this checkout. A test script is not treated as a live
