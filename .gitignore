@@ -6,3 +6,8 @@ dist/
 *.log
 
 client_secret*.json
+ 
+!.env.production.example
+client_secret*.json
+ 
+ 

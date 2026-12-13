@@ -39,4 +39,4 @@ app.get('/emails',async(req,res)=>{
 });
 app.get('/emails/:id',async(req,res)=>{if(!z.string().uuid().safeParse(req.params.id).success){res.sendStatus(400);return;}const result=await db.query('SELECT id,status,scheduled_at,attempts,message_id,detail FROM emails WHERE id=$1 AND owner=$2',[req.params.id,ownerOf(req)]);if(result.rowCount)res.json(result.rows[0]);else res.sendStatus(404);});
 const handleError:ErrorRequestHandler=(err,_req,res,_next)=>res.sendStatus(err.status===400||err.status===413?err.status:500);
-app.use(express.static(fileURLToPath(new URL('../../web/dist/',import.meta.url))));app.use(handleError);void indexExistingEmails().catch(()=>{});app.listen(Number(process.env.PORT||3000),'127.0.0.1');
+app.use(express.static(fileURLToPath(new URL('../../web/dist/',import.meta.url))));app.use(handleError);void indexExistingEmails().catch(()=>{});app.listen(Number(process.env.PORT||3000),process.env.HOST||'127.0.0.1');
