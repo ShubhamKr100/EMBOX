@@ -5,6 +5,10 @@ CSV or TXT list of leads, choose a test sender, write a message, schedule a camp
 **Scheduled** or **Sent** view. It also applies sender and campaign limits, sends Slack alerts when a limit defers a
 message, and provides search over the activity list.
 
+> [!TIP]
+> **[Watch the EMBOX demo video (3 min 30 sec)](https://drive.google.com/file/d/1FtwApi4EaSl-2H3Oo9HQ4tZzCD0S1TnA/view?usp=drive_link)**<br>
+> See email scheduling, worker restart recovery, and a live Slack alert.
+
 This README starts with the local setup so a reviewer can run the project before reading about its internals.
 
 ## Run EMBOX on Windows
@@ -291,8 +295,6 @@ After the API and worker are running:
 8. Confirm the row in **Sent** and open its Ethereal preview. The API stores the Message-ID on the row.
 
 ## Demo and trade-offs
-
-[Watch the EMBOX demo video](https://drive.google.com/file/d/1FtwApi4EaSl-2H3Oo9HQ4tZzCD0S1TnA/view?usp=drive_link)
 
 ### Reviewer walkthrough
 
